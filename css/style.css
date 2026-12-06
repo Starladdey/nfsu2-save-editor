@@ -100,7 +100,8 @@ html, body {
   font-family: var(--font-sans);
   font-size: 13.5px;
   line-height: 1.45;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
 }
@@ -1111,17 +1112,12 @@ select:focus {
   flex-shrink: 0;
 }
 
-.seo-faq-drawer {
+.seo-faq-link {
   flex-shrink: 0;
-}
-
-.seo-faq-drawer summary {
-  cursor: pointer;
   color: var(--accent-amber);
   font-weight: 600;
   font-size: 11.5px;
-  user-select: none;
-  list-style: none;
+  text-decoration: none;
   padding: 4px 11px;
   background: var(--accent-amber-dim);
   border: 1px solid var(--accent-amber-border);
@@ -1129,23 +1125,80 @@ select:focus {
   transition: background-color 0.15s ease;
 }
 
-.seo-faq-drawer summary:hover {
+.seo-faq-link:hover {
   background: var(--accent-amber-dim-hover);
 }
 
-.seo-faq-drawer[open] .seo-faq-content {
-  position: absolute;
-  bottom: 44px;
-  left: 0;
-  right: 0;
-  max-height: 72vh;
-  overflow-y: auto;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-strong);
+/* F44: intro and FAQ under the editor, visible (Google does not count <noscript> or a closed drawer) */
+.seo-section {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+
+.seo-intro {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent-amber-dim), transparent 55%), var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-amber);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-float);
-  z-index: 200;
+  padding: 22px 26px;
+  margin-bottom: 26px;
+}
+
+.seo-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  margin-bottom: 6px;
+}
+
+.seo-intro h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.seo-lead {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin-bottom: 18px;
+}
+
+.seo-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 22px;
+}
+
+.seo-features li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--accent-amber-border);
+}
+
+.seo-features strong { font-size: 13px; color: var(--text-primary); }
+.seo-features span { font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .seo-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .seo-intro { padding: 18px; }
+  .seo-intro h2 { font-size: 19px; }
+  .seo-features { grid-template-columns: 1fr; }
 }
 
 .faq-grid {
@@ -1536,7 +1589,6 @@ select:hover { border-color: var(--border-strong); }
   0%, 100% { box-shadow: 0 0 0 0 var(--status-inuse-border); }
   50%      { box-shadow: 0 0 0 4px transparent; }
 }
-.seo-faq-drawer[open] .seo-faq-content { animation: popUp 0.18s ease-out; }
 @keyframes popUp {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }

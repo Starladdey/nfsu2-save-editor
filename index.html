@@ -531,11 +531,44 @@
         </div>
       </div>
 
-      <details class="seo-faq-drawer">
-        <summary>Quick Guide &amp; FAQ</summary>
-        <div class="seo-faq-content">
-          <h2 class="faq-title">Need for Speed Underground 2 Save Editor — Quick Guide &amp; FAQ</h2>
-          <div class="faq-grid">
+      <a href="#faq" class="seo-faq-link">Quick Guide &amp; FAQ</a>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <!-- Download summary: what changed and which files will be saved -->
+    <dialog id="downloadSummaryDialog" class="summary-dialog" aria-labelledby="downloadSummaryTitle">
+      <form method="dialog" class="summary-form">
+        <h2 id="downloadSummaryTitle">Ready to download</h2>
+        <p class="summary-sub">Changes compared to the file you loaded:</p>
+        <ul id="downloadSummaryList" class="summary-list"></ul>
+        <p class="summary-sub">Files:</p>
+        <ul id="downloadSummaryFiles" class="summary-files"></ul>
+        <div class="summary-actions">
+          <button type="submit" value="cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" value="ok" id="btnConfirmDownload" class="btn btn-primary">Download</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <section id="about" class="seo-section" aria-labelledby="aboutTitle">
+    <div class="seo-intro">
+      <p class="seo-eyebrow">Free &middot; No download &middot; Your file stays on your PC</p>
+      <h2 id="aboutTitle">Online NFSU2 save editor</h2>
+      <p class="seo-lead">A free online Need for Speed Underground 2 save editor. Drop your career save into the editor above and change it right in the browser: nothing is installed and the file is never uploaded.</p>
+      <ul class="seo-features">
+        <li><strong>Career cash</strong><span>Type any amount or press Max Cash ($99,999,999).</span></li>
+        <li><strong>Garage slots</strong><span>Unlock all 5 career slots, edit slots 6-20 from nfsu2.xyz.</span></li>
+        <li><strong>Story cars</strong><span>Rachel's Nissan 350Z, Caleb's Pontiac GTO and stock cars.</span></li>
+        <li><strong>Outrun Uniques</strong><span>All 9 unique upgrades on any car in one click.</span></li>
+        <li><strong>100% career</strong><span>Finish the career and keep your own cars and name.</span></li>
+        <li><strong>Safe to load</strong><span>Checksums are recalculated, every change can be undone.</span></li>
+      </ul>
+    </div>
+    <h2 id="faq" class="faq-title">Need for Speed Underground 2 Save Editor: Quick Guide &amp; FAQ</h2>
+    <div class="faq-grid">
             <article class="faq-col">
               <h3>1. NFS Underground 2 Save File Location (Windows 10 / 11)</h3>
               <p>Need for Speed Underground 2 career save files are stored in <code>%LOCALAPPDATA%\NFS Underground 2</code> (or <code>C:\Users\&lt;Username&gt;\AppData\Local\NFS Underground 2</code>). Click <strong>Copy Path</strong> in the top bar, press <strong>Win + R</strong>, paste the path, and open your profile subfolder.</p>
@@ -591,29 +624,8 @@
               <h3>12. Automatic Header CRC-32 Recalculation</h3>
               <p>Every downloaded save file automatically recalculates all three MSB-first CRC-32 checksums (Block A at <code>0x10</code>, Block B at <code>0x14</code>, and Header at <code>0x18</code>) . Checksums of the loaded file are verified and a warning is shown if the original was already damaged.</p>
             </article>
-          </div>
-        </div>
-      </details>
-    </footer>
-
-    <!-- Toast Notification Container -->
-    <!-- Download summary: what changed and which files will be saved -->
-    <dialog id="downloadSummaryDialog" class="summary-dialog" aria-labelledby="downloadSummaryTitle">
-      <form method="dialog" class="summary-form">
-        <h2 id="downloadSummaryTitle">Ready to download</h2>
-        <p class="summary-sub">Changes compared to the file you loaded:</p>
-        <ul id="downloadSummaryList" class="summary-list"></ul>
-        <p class="summary-sub">Files:</p>
-        <ul id="downloadSummaryFiles" class="summary-files"></ul>
-        <div class="summary-actions">
-          <button type="submit" value="cancel" class="btn btn-ghost">Cancel</button>
-          <button type="submit" value="ok" id="btnConfirmDownload" class="btn btn-primary">Download</button>
-        </div>
-      </form>
-    </dialog>
-
-    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-  </div>
+    </div>
+  </section>
 
   <script src="js/app.bundle.min.js"></script>
   <script>
