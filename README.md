@@ -8,7 +8,7 @@ Browser-based utility for editing **Need for Speed: Underground 2** career save 
 
 ![NFS Underground 2 Save Editor preview](assets/web.png)
 
-## Features (v3.0)
+## Features (v3.1)
 - **Profile, Cash & Native `.ZIP` Support:**
   - Rename your career profile (up to 7 ASCII characters) and edit your bank balance.
   - Direct support for exported `.zip` save archives (switch between profiles inside the archive; the download is a ready-to-restore `.zip` with only the profiles you edited, so your other profiles and nfsu2.xyz settings are not overwritten).
@@ -44,9 +44,8 @@ Always keep a backup of your original save files before editing (you can also en
 - [NFSU2 Save File Location (Windows 10/11 & Web Port)](https://nfsu2.divon.eu/guides/nfsu2-save-file-location/)
 - [How to Get Rachel's 350Z & Boss Cars in Career Mode](https://nfsu2.divon.eu/guides/rachel-350z-nfsu2/)
 - [Outrun Unique Parts & Stage 3 Performance Guide](https://nfsu2.divon.eu/guides/nfsu2-outrun-unique-parts/)
-- [5–10 Slot Garage & GARAGE.DAT Editor Guide](https://nfsu2.divon.eu/guides/nfsu2-garage-dat-editor/)
+- [5–20 Slot Garage & GARAGE.DAT Editor Guide](https://nfsu2.divon.eu/guides/nfsu2-garage-dat-editor/)
 - [NFSU2 Online Money Trainer Guide](https://nfsu2.divon.eu/guides/nfsu2-money-trainer/)
-- [NFS Underground 2 PC Cheat Codes](https://nfsu2.divon.eu/guides/nfsu2-cheat-codes-pc/)
 
 ## Save File Location (Windows)
 Press `Win + R` and paste:
@@ -62,14 +61,14 @@ Press `Win + R` and paste:
 
 ## Credits & Disclaimer
 - [NFSU2 Save File Technical Documentation](https://github.com/hackch/NFSU2-Savegame-Editor/blob/main/technical.md) (MIT, © 2025 Christopher Hack)
-  - Technical research on save file structure and decryption.
-  - Shop discovery and career completion rules, car donor data (Nissan Sentra, Ford Focus).
+  - Save file structure research, shop discovery and career completion rules
 - [Fork - okbrown/nfsu2-save-editor](https://github.com/okbrown/nfsu2-save-editor) (MIT)
   - Career goal tables read from `GLOBALB.BUN` (main events, photo goals, shops, dealer cars), used for the completion percentage, per-stage progress and Reveal Shops.
 - [th0mk/nfsu2-web](https://github.com/th0mk/nfsu2-web) (MIT), the browser port behind nfsu2.xyz
   - `GARAGE.DAT` (slots 6-10), `GARAGE2.DAT` (slots 11-20) and `MODPARTS.DAT` layouts, the profile fingerprint, and how its added cars (Honda S2000, Acura Integra Type R, Subaru Impreza 2.5 RS) are saved.
-- [nfsu2mod.xyz](https://nfsu2mod.xyz) (nfsu2-web with add-on cars and mods)
-  - The 20-record `GARAGE.DAT` (slots 6-25).
+- [GabriLex/nfsu2profilemaster](https://github.com/GabriLex/nfsu2profilemaster)
+  - The car donor table / built-in presets (story, sponsor, rival and stock cars), via hackch's copy of it.
+
 - Special thanks to players on r/NFSU2 and GitHub for testing, bug reports and feedback.
 
 Unofficial non-commercial fan project. Not affiliated with, endorsed, or sponsored by Electronic Arts Inc. (EA).
