@@ -12,10 +12,12 @@ Browser-based utility for editing **Need for Speed: Underground 2** career save 
 - **Profile, Cash & Native `.ZIP` Support:**
   - Rename your career profile (up to 7 ASCII characters) and edit your bank balance.
   - Direct support for exported `.zip` save archives (switch between profiles inside the archive; the download is a ready-to-restore `.zip` with only the profiles you edited, so your other profiles and nfsu2.xyz settings are not overwritten).
-- **Career Garage (Slots 1–5) & GARAGE.DAT (Slots 6–10):**
+- **Career Garage (Slots 1–5), nfsu2.xyz Slots 6–20 & nfsu2mod.xyz Slots 6–25:**
   - Unlock all 5 career garage slots at any point in the game without affecting active map races.
-  - Full support for external `GARAGE.DAT` files (Slots 6–10 used by `nfsu2.xyz` and Extra Options).
-  - Move or swap cars between any of the slots 1–10.
+  - nfsu2.xyz backups: `GARAGE.DAT` (slots 6–10) shows right under slots 1–5, `GARAGE2.DAT` (slots 11–20) in its own tab; the added cars (Honda S2000, Acura Integra Type R, Subaru Impreza 2.5 RS) show by name.
+  - nfsu2mod.xyz's 20-record `GARAGE.DAT` (slots 6–25); its add-on cars keep their own car type.
+  - `GARAGE.DAT`, `GARAGE2.DAT` and `MODPARTS.DAT` stay linked to the edited save (profile fingerprint).
+  - Move or swap cars between any loaded slots.
 - **Performance, Outrun Uniques & Dyno:**
   - Switch any car between *Stock*, *Street (Lvl 1)*, *Pro (Lvl 2)*, and *Extreme (Lvl 3)* tuning levels (mixed builds are shown as *Custom*).
   - Toggle all **9 Outrun Unique upgrades** (*Weight, Trans, NOS, Engine, Turbo, Susp, Brakes, ECU, Tires*) individually per car.
@@ -64,6 +66,10 @@ Press `Win + R` and paste:
   - Shop discovery and career completion rules, car donor data (Nissan Sentra, Ford Focus).
 - [Fork - okbrown/nfsu2-save-editor](https://github.com/okbrown/nfsu2-save-editor) (MIT)
   - Career goal tables read from `GLOBALB.BUN` (main events, photo goals, shops, dealer cars), used for the completion percentage, per-stage progress and Reveal Shops.
-- Special thanks to players on r/NFSU2 for testing and feedback.
+- [th0mk/nfsu2-web](https://github.com/th0mk/nfsu2-web) (MIT), the browser port behind nfsu2.xyz
+  - `GARAGE.DAT` (slots 6-10), `GARAGE2.DAT` (slots 11-20) and `MODPARTS.DAT` layouts, the profile fingerprint, and how its added cars (Honda S2000, Acura Integra Type R, Subaru Impreza 2.5 RS) are saved.
+- [nfsu2mod.xyz](https://nfsu2mod.xyz) (nfsu2-web with add-on cars and mods)
+  - The 20-record `GARAGE.DAT` (slots 6-25).
+- Special thanks to players on r/NFSU2 and GitHub for testing, bug reports and feedback.
 
 Unofficial non-commercial fan project. Not affiliated with, endorsed, or sponsored by Electronic Arts Inc. (EA).

@@ -60,10 +60,10 @@
     "browserRequirements": "Requires JavaScript and a modern web browser (Chrome, Edge, Firefox, Safari).",
     "applicationCategory": "GameApplication",
     "isAccessibleForFree": true,
-    "description": "Online binary save editor, money trainer, and multi-slot garage manager for Need for Speed Underground 2. Modify career cash, profile name, 5–10 garage slots (including GARAGE.DAT), 9 Outrun Unique upgrades, Dyno curves, shop discovery, and story/sponsor vehicles. Runs 100% locally in your browser; save files are never uploaded.",
+    "description": "Online binary save editor, money trainer, and multi-slot garage manager for Need for Speed Underground 2. Modify career cash, profile name, up to 20 garage slots (nfsu2.xyz's GARAGE.DAT and GARAGE2.DAT; 25 on nfsu2mod.xyz), 9 Outrun Unique upgrades, Dyno curves, shop discovery, and story/sponsor vehicles. Runs 100% locally in your browser; save files are never uploaded.",
     "featureList": [
       "Edit career cash (Max Cash $99,999,999) and profile name",
-      "Unlock all 5 career garage slots and edit GARAGE.DAT slots 6-10",
+      "Unlock all 5 career garage slots and edit nfsu2.xyz slots 6-20 (GARAGE.DAT, GARAGE2.DAT)",
       "Get Rachel's Nissan 350Z, Caleb's Pontiac GTO and regional exclusive cars",
       "Install all 9 Outrun Unique performance parts and Stage 3 / Extreme performance",
       "Dyno curve presets (Power, Drag, Drift) per garage slot",
@@ -155,7 +155,7 @@
         "name": "How to unlock all Widebody kits, 5 garage slots, and edit GARAGE.DAT (Slots 6-10) in NFSU2?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Click Enable All 5 Slots to clear slot lock flags and unlock all 5 career garage slots on any save, or switch to the GARAGE.DAT (6-10) tab to edit extended 10-car garages from nfsu2.xyz and Extra Options."
+          "text": "Click Enable All 5 Slots to clear slot lock flags and unlock all 5 career garage slots on any save. With an nfsu2.xyz .zip, slots 6-10 (GARAGE.DAT) appear right under slots 1-5 and slots 11-20 (GARAGE2.DAT) get their own tab."
         }
       },
       {
@@ -204,7 +204,7 @@
       <div class="topbar-load">
         <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Load Save File">
           <input type="file" id="fileInput" hidden />
-          <input type="file" id="garageDatInput" accept=".dat,GARAGE.DAT" hidden />
+          <input type="file" id="garageDatInput" accept=".dat,GARAGE.DAT" multiple hidden />
           <div class="drop-zone-content">
             <span class="drop-icon">&#128194;</span>
             <div class="drop-labels">
@@ -261,7 +261,7 @@
           <span id="themeIcon">&#9790;</span>
           <span id="themeLabel">Dark</span>
         </button>
-        <button id="btnDownloadGarageDat" class="btn btn-secondary btn-sm btn-download is-reserved hidden" type="button" title="Download modified GARAGE.DAT (Slots 6–10)">
+        <button id="btnDownloadGarageDat" class="btn btn-secondary btn-sm btn-download is-reserved hidden" type="button" title="Download the modified GARAGE.DAT">
           Download GARAGE.DAT
         </button>
       </div>
@@ -409,15 +409,18 @@
                 <button id="tabMainGarage" class="g-tab active" type="button" title="Standard 5 Career Garage Slots inside main save file">
                   Slots 1–5
                 </button>
-                <button id="tabExtGarage" class="g-tab" type="button" title="Load or edit GARAGE.DAT (Slots 6–10 for nfsu2.xyz / Extra Options)">
+                <button id="tabExtGarage" class="g-tab" type="button" title="Add the profile's GARAGE.DAT (slots 6–10 from nfsu2.xyz)">
                   GARAGE.DAT (6–10)
+                </button>
+                <button id="tabExt2Garage" class="g-tab hidden" type="button" title="Edit GARAGE2.DAT (Slots 11–20 on nfsu2.xyz)">
+                  GARAGE2.DAT (11–20)
                 </button>
               </div>
               <span id="diffBytesBadge" class="diff-pill">Unmodified</span>
               <button id="btnUnlockAllSlots" class="btn btn-secondary btn-sm" type="button" title="Unlocks all 5 career garage slots on any save">
                 Enable All 5 Slots
               </button>
-              <button type="button" class="help-tip" data-tooltip="Manage 5 career vehicles (or Slots 6–10 via GARAGE.DAT). Toggle all 9 Outrun Uniques per car, apply conflict-free Stage 3 tuning, set Dyno ECU/Turbo curves, or inject 40+ presets." aria-label="Help: Manage 5 career vehicles (or Slots 6–10 via GARAGE.DAT). Toggle all 9 Outrun Uniques per car, apply conflict-free Stage 3 tuning, set Dyno ECU/Turbo curves, or inject 40+ presets.">?</button>
+              <button type="button" class="help-tip" data-tooltip="Manage your garage: slots 1–5, plus 6–10 and 11–20 from nfsu2.xyz's GARAGE.DAT and GARAGE2.DAT. Toggle all 9 Outrun Uniques per car, apply conflict-free Stage 3 tuning, set Dyno ECU/Turbo curves, or inject 40+ presets." aria-label="Help: Manage your garage: slots 1–5, plus 6–10 and 11–20 from nfsu2.xyz's GARAGE.DAT and GARAGE2.DAT. Toggle all 9 Outrun Uniques per car, apply conflict-free Stage 3 tuning, set Dyno ECU/Turbo curves, or inject 40+ presets.">?</button>
             </div>
           </div>
 
@@ -524,6 +527,7 @@
             &#128274; 100% Local Save Processing
           </span>
           <a href="guides/" class="privacy-pill pill-guides">&#128218; Guides</a>
+          <a href="https://divon.eu/" target="_blank" rel="noopener" class="privacy-pill pill-neutral footer-divon" title="More projects by divon">&#127760; divon.eu</a>
         </div>
       </div>
 
@@ -558,7 +562,7 @@
             </article>
             <article class="faq-col">
               <h3>6. How to Unlock All 5 Garage Slots in Career Mode</h3>
-              <p>Click <strong>Enable All 5 Slots</strong> in the Career Garage header. It clears the lock byte (<code>+0x428</code>) of each locked slot, the same change the game makes when you earn a slot, so all 5 slots work even on Stage 1 saves. Your career stage and races are not changed.</p>
+              <p>Click <strong>Enable All 5 Slots</strong> in the Garage header. It clears the lock byte (<code>+0x428</code>) of each locked slot, the same change the game makes when you earn a slot, so all 5 slots work even on Stage 1 saves. Your career stage and races are not changed.</p>
             <p class="faq-more"><a href="guides/nfsu2-garage-dat-editor/">Read the GARAGE.DAT &amp; garage slots guide &rarr;</a></p>
             </article>
             <article class="faq-col">
@@ -575,8 +579,8 @@
             </article>
             <article class="faq-col">
               <h3>10. How to Edit Saves from nfsu2.xyz (Web Port) &amp; GARAGE.DAT</h3>
-              <p><strong>Export from nfsu2.xyz:</strong> Download your save archive (<code>.zip</code>), open <code>NFS Underground 2</code> &rarr; <code>&lt;Your Profile Folder&gt;</code>, and drop the file matching your profile name into this editor (for Slots 6–10, switch to the <strong>GARAGE.DAT (6–10)</strong> tab and load <code>GARAGE.DAT</code>).<br/>
-              <strong>Import back to nfsu2.xyz:</strong> Click <strong>Restore</strong> on nfsu2.xyz, select your edited save file (or <code>GARAGE.DAT</code>), and confirm replacement.</p>
+              <p><strong>Export from nfsu2.xyz:</strong> Download your save archive (<code>.zip</code>) and drop the whole <code>.zip</code> into this editor. Slots 6–10 (<code>GARAGE.DAT</code>) show right under slots 1–5, slots 11–20 (<code>GARAGE2.DAT</code>) in their own tab.<br/>
+              <strong>Import back to nfsu2.xyz:</strong> Click <strong>Restore</strong> on nfsu2.xyz, pick the edited <code>.zip</code> the editor gives you, and confirm replacement.</p>
             </article>
             <article class="faq-col">
               <h3>11. NFS Underground 2 PC Cheat Codes (Title Screen)</h3>

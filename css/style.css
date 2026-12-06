@@ -1559,6 +1559,13 @@ select:hover { border-color: var(--border-strong); }
 .link-amber { color: var(--accent-amber); text-decoration: none; font-weight: 600; }
 .link-amber:hover { text-decoration: underline; }
 .footer-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* F42: every footer pill keeps its look on hover, the same for all */
+.footer-pills a.privacy-pill:hover { filter: none; }
+/* F42: the garages one under another */
+.garage-section { display: flex; flex-direction: column; gap: 10px; }
+.garage-section-head { margin: 4px 0 -2px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-secondary); }
+.garage-section-head span { margin-left: 6px; font-weight: 400; color: var(--text-muted); }
+.garage-section-head.separate { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-strong); }
 a.privacy-pill { text-decoration: none; cursor: pointer; transition: filter 0.15s ease; }
 a.privacy-pill:hover { filter: brightness(1.2); }
 .privacy-pill.pill-blue { color: #58a6ff; border-color: rgba(88, 166, 255, 0.3); background: rgba(88, 166, 255, 0.1); }

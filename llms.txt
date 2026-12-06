@@ -1,8 +1,8 @@
 # NFSU2 Save Editor
 
-> Free browser-based save editor for Need for Speed: Underground 2 (PC career saves, 54,966-byte "20CM" files, nfsu2.xyz .zip backups and GARAGE.DAT slots 6–10). Files are edited locally in the browser and never uploaded.
+> Free browser-based save editor for Need for Speed: Underground 2 (PC career saves, 54,966-byte "20CM" files, nfsu2.xyz .zip backups with GARAGE.DAT slots 6–10 and GARAGE2.DAT slots 11–20, and nfsu2mod.xyz's GARAGE.DAT slots 6–25). Files are edited locally in the browser and never uploaded.
 
-What it can do: set career cash and driver name; unlock and manage the five career garage slots; put story, rival or stock cars into any slot; move cars between slots 1–5 and GARAGE.DAT slots 6–10; set performance level, all 9 Outrun Unique parts and dyno presets per car; unlock vinyls & decals, body parts or specialties tables; complete the career (100 %, stage 6) while keeping your own cars; undo any change; see the real game-completion percentage. Checksums and the GARAGE.DAT fingerprint are recalculated on download.
+What it can do: set career cash and driver name; unlock and manage the five career garage slots; put story, rival or stock cars into any slot; move cars between all loaded slots; nfsu2.xyz's added cars (Honda S2000, Acura Integra Type R, Subaru Impreza 2.5 RS) show by name; set performance level, all 9 Outrun Unique parts and dyno presets per car; unlock vinyls & decals, body parts or specialties tables; complete the career (100 %, stage 6) while keeping your own cars; undo any change; see the real game-completion percentage. Checksums and the profile fingerprint in GARAGE.DAT, GARAGE2.DAT and MODPARTS.DAT are recalculated on download.
 
 ## Editor
 
