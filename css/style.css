@@ -102,6 +102,7 @@ html, body {
   line-height: 1.45;
   overflow-x: hidden;
   overflow-y: auto;
+  scroll-behavior: smooth;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
 }
@@ -1621,6 +1622,7 @@ a.privacy-pill:hover { filter: brightness(1.2); }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  html, body { scroll-behavior: auto; }
 }
 
 /* FAQ heading + no-JS notice */
