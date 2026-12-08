@@ -39,7 +39,7 @@
     "description": "Where is the NFS Underground 2 save file? Open %LOCALAPPDATA%\\NFS Underground 2, find your profile folder, back it up and edit it online.",
     "image": "https://nfsu2.divon.eu/assets/og-image.png",
     "datePublished": "2026-11-07",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-08",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
@@ -126,6 +126,14 @@
           "@type": "Answer",
           "text": "That happens when a save is changed without fixing its checksums. Files downloaded from this editor have all three CRC-32 checksums recalculated automatically. If something still looks wrong, restore your backup copy."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install a downloaded NFSU2 save?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unpack it and copy the profile folder (a folder with the profile name and the save file of the same name inside) into %LOCALAPPDATA%\\NFS Underground 2, then pick the profile in the game."
+        }
       }
     ]
   }
@@ -154,8 +162,8 @@
 
     <main id="main"><article class="article">
       <h1>Need for Speed Underground 2 Save File Location (Windows 10 &amp; 11)</h1>
-      <p class="meta">Updated <time datetime="2026-12-07">December 7, 2026</time> · by Starladdey</p>
-      <p class="lead">On Windows 10 and Windows 11, your Need for Speed Underground 2 career saves live in a hidden AppData folder. Here is the fastest way to open it, what you will find inside, and how to back up and edit your save safely.</p>
+      <p class="meta">Updated <time datetime="2026-12-08">December 8, 2026</time> · by Starladdey</p>
+      <p class="lead">Need for Speed Underground 2 saves are in <code>%LOCALAPPDATA%\NFS Underground 2</code> on Windows 10 and 11, one folder per career profile. Here is the fastest way to open it, how to install a downloaded save, and how to back up and edit your save safely.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/">Open the NFSU2 Save Editor</a>
         <a class="btn btn-ghost btn-lg" href="/guides/">All guides</a>
@@ -173,6 +181,15 @@
       <h2>What is inside your profile folder</h2>
 <p>Every career profile gets its own folder, named after the profile. The save file inside has the same name as the profile, and that is the file you load into the editor.</p>
 <p>Profile names are limited to 7 ASCII characters. If you rename a profile in the editor, place the downloaded file inside a folder with the new name; the editor reminds you which folder to use.</p>
+
+      <h2>How to install a downloaded save</h2>
+<ol class="steps">
+  <li>Back up your own profile folders first: copy them somewhere outside <code>%LOCALAPPDATA%\NFS Underground 2</code>.</li>
+  <li>Unpack the downloaded archive. Inside there should be a profile folder: a folder with the profile name and the save file of the same name in it, sometimes with <code>GARAGE.DAT</code> next to it.</li>
+  <li>Copy that folder into <code>%LOCALAPPDATA%\NFS Underground 2</code>. If you only got the save file, create a folder with exactly the same name and put the file inside.</li>
+  <li>Start the game and pick the profile in the profile list.</li>
+</ol>
+<p>Saved a file edited here? Keep its original name: if your browser stored it as <code>NAME (1)</code>, rename it back before replacing the old one. On nfsu2.xyz, saves are installed with <strong>Restore</strong> in its <strong>Saves</strong> menu, from a backup <code>.zip</code>.</p>
 
       <h2>Back up your save before editing</h2>
 <ul class="bullets">
@@ -195,7 +212,7 @@
 
 
       <h2>Frequently asked questions</h2>
-      <div class="faq-list"><details class="faq-q"><summary>I can&#x27;t see the AppData folder. What should I do?</summary><p>Use the Win + R method: pasting %LOCALAPPDATA%\NFS Underground 2 into the Run dialog opens the folder directly, even if hidden items are turned off in Explorer.</p></details><details class="faq-q"><summary>Does the editor upload my save file?</summary><p>No. Save files are parsed and edited 100% locally in your browser memory and are never sent to any server.</p></details><details class="faq-q"><summary>The game says my save is damaged after editing. Why?</summary><p>That happens when a save is changed without fixing its checksums. Files downloaded from this editor have all three CRC-32 checksums recalculated automatically. If something still looks wrong, restore your backup copy.</p></details></div>
+      <div class="faq-list"><details class="faq-q"><summary>I can&#x27;t see the AppData folder. What should I do?</summary><p>Use the Win + R method: pasting %LOCALAPPDATA%\NFS Underground 2 into the Run dialog opens the folder directly, even if hidden items are turned off in Explorer.</p></details><details class="faq-q"><summary>Does the editor upload my save file?</summary><p>No. Save files are parsed and edited 100% locally in your browser memory and are never sent to any server.</p></details><details class="faq-q"><summary>The game says my save is damaged after editing. Why?</summary><p>That happens when a save is changed without fixing its checksums. Files downloaded from this editor have all three CRC-32 checksums recalculated automatically. If something still looks wrong, restore your backup copy.</p></details><details class="faq-q"><summary>How do I install a downloaded NFSU2 save?</summary><p>Unpack it and copy the profile folder (a folder with the profile name and the save file of the same name inside) into %LOCALAPPDATA%\NFS Underground 2, then pick the profile in the game.</p></details></div>
 
       <h2>Related guides</h2>
       <div class="related-grid"><a class="guide-card" href="/guides/nfsu2-money-trainer/"><span class="gc-title">Money trainer</span><span class="gc-sub">Set any career bank balance in your browser, no .exe trainer or Cheat Engine table needed.</span></a><a class="guide-card" href="/guides/nfsu2-garage-dat-editor/"><span class="gc-title">GARAGE.DAT &amp; garage slots</span><span class="gc-sub">Enable all 5 career slots and edit nfsu2.xyz's slots 6–20 (GARAGE.DAT, GARAGE2.DAT).</span></a><a class="guide-card" href="/guides/rachel-350z-nfsu2/"><span class="gc-title">Rachel&#x27;s 350Z &amp; Caleb&#x27;s GTO</span><span class="gc-sub">Put Rachel&#x27;s Nissan 350Z, Caleb&#x27;s GTO and EU/US exclusives into any garage slot.</span></a><a class="guide-card" href="/guides/nfsu2-save-not-loading-fix/"><span class="gc-title">Save not loading? Fix it</span><span class="gc-sub">Missing profile, damaged save, slots 6-10 gone or GARAGE.OLD: causes and fixes.</span></a></div>
