@@ -205,6 +205,9 @@
           <a href="https://github.com/Starladdey/nfsu2-save-editor" target="_blank" rel="noopener" class="privacy-pill pill-neutral" title="Source &amp; Releases on GitHub">
             &#11088; GitHub
           </a>
+          <a href="#feedback" data-feedback class="privacy-pill pill-amber" title="Missing a feature? Found a bug? Write to the author">
+            &#128161; Ideas?
+          </a>
         </div>
       </div>
 
@@ -535,12 +538,32 @@
             &#128274; 100% Local Save Processing
           </span>
           <a href="guides/" class="privacy-pill pill-guides">&#128218; Guides</a>
+          <a href="#feedback" data-feedback class="privacy-pill pill-amber" title="Need a feature? Have an idea? Write to the author">&#128161; Ideas? Write to me</a>
           <a href="https://divon.eu/" target="_blank" rel="noopener" class="privacy-pill pill-neutral footer-divon" title="More projects by divon">&#127760; divon.eu</a>
         </div>
       </div>
 
       <a href="#faq" class="seo-faq-link">Quick Guide &amp; FAQ</a>
     </footer>
+
+    <!-- F50: feedback form, opened by any [data-feedback] element -->
+    <dialog id="feedbackDialog" class="summary-dialog feedback-dialog" aria-labelledby="feedbackTitle">
+      <form id="feedbackForm" class="summary-form" novalidate>
+        <h2 id="feedbackTitle">Need a feature? Have an idea?</h2>
+        <p class="feedback-sub">Tell me what is missing, what broke, or what would make the editor better. I read every message.</p>
+        <label class="feedback-label" for="feedbackText">Your message</label>
+        <textarea id="feedbackText" class="feedback-input" rows="6" maxlength="3000" required placeholder="Write in any language you like"></textarea>
+        <span id="feedbackCount" class="feedback-count" aria-live="polite"></span>
+        <label class="feedback-label" for="feedbackContact">How to reach you <span>(optional, if you want a reply)</span></label>
+        <input id="feedbackContact" class="feedback-input" type="text" maxlength="200" autocomplete="email" placeholder="Email, Discord, Reddit, Telegram..." />
+        <input id="feedbackHp" class="feedback-hp" type="text" name="fb_extra_field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p id="feedbackStatus" class="feedback-status" role="status"></p>
+        <div class="summary-actions">
+          <button type="button" id="btnFeedbackCancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="btnFeedbackSend" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </dialog>
 
     <!-- Toast Notification Container -->
     <!-- Download summary: what changed and which files will be saved -->

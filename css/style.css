@@ -1745,3 +1745,28 @@ button.u-pill:disabled { cursor: not-allowed; }
 
 /* .exe update banner */
 .update-banner { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 16px; background: var(--accent-amber-dim); border-bottom: 1px solid var(--accent-amber-border); color: var(--text-primary); font-size: 13px; }
+
+/* F50: feedback form */
+.privacy-pill.pill-amber { color: var(--accent-amber); border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
+[data-theme="light"] .privacy-pill.pill-amber { color: #9a6f00; }
+.feedback-sub { margin: 0 0 6px; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.feedback-label { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.feedback-label span { font-weight: 400; color: var(--text-muted); }
+.feedback-input {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 14px; line-height: 1.5;
+  color: var(--text-primary); background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 8px;
+}
+textarea.feedback-input { resize: vertical; min-height: 120px; }
+.feedback-input:focus { outline: none; border-color: var(--accent-amber-border); box-shadow: 0 0 0 3px var(--accent-amber-dim); }
+.feedback-input::placeholder { color: var(--text-muted); }
+.feedback-count { align-self: flex-end; min-height: 0; font-size: 11px; color: var(--text-muted); }
+.feedback-count:empty { display: none; }
+.feedback-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.feedback-status { margin: 4px 0 0; min-height: 1.4em; font-size: 13px; color: var(--text-secondary); }
+.feedback-status.is-ok { color: #3fb950; }
+.feedback-status.is-error { color: #f85149; }
+[data-theme="light"] .feedback-status.is-ok { color: #1a7f37; }
+[data-theme="light"] .feedback-status.is-error { color: #cf222e; }
+/* the footer row clips overflow: pills keep their width, the legal text wraps instead */
+.footer-pills { flex-shrink: 0; }
+.footer-legal > span { white-space: normal; }
