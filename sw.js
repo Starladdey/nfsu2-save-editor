@@ -1,13 +1,15 @@
 // NFSU2 Save Editor — service worker
 // Bump CACHE_NAME when you want to force-clear old caches on all clients.
-const CACHE_NAME = 'nfsu2-save-editor-v3.1.8';
+// Same number in ?v= of every page (tests/f52).
+const VERSION = '3.1.9';
+const CACHE_NAME = `nfsu2-save-editor-v${VERSION}`;
 
 const PRECACHE = [
   '/',
   '/index.html',
-  '/css/style.css',
-  '/css/landing.css',
-  '/js/app.bundle.min.js',
+  `/css/style.css?v=${VERSION}`,
+  `/css/landing.css?v=${VERSION}`,
+  `/js/app.bundle.min.js?v=${VERSION}`,
   '/assets/DEMO',
   '/assets/JANE',
   '/assets/favicon.svg',
@@ -21,7 +23,7 @@ self.addEventListener('install', (e) => {
   // allSettled: one missing file must not make the whole install fail
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(PRECACHE.map((url) => cache.add(url)))
+      Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' }))))
     )
   );
   self.skipWaiting();
