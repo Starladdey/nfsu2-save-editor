@@ -160,6 +160,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .brand-links .privacy-pill {
@@ -1560,9 +1561,9 @@ select:hover { border-color: var(--border-strong); }
 .dashboard-grid { position: relative; }
 .dashboard-grid.is-disabled { opacity: 1; }
 .dashboard-grid > * { transition: opacity 0.3s ease, filter 0.3s ease; }
-.dashboard-grid.is-disabled > * { opacity: 0.4; filter: saturate(0.5); }
-.dashboard-grid.is-disabled::after {
-  content: "\2191  Drop a save file above, or click \201CTry Demo\201D";
+.dashboard-grid.is-disabled > :not(.empty-hint) { opacity: 0.4; filter: saturate(0.5); }
+.empty-hint {
+  display: none;
   position: absolute;
   top: min(38%, 220px);
   left: 50%;
@@ -1570,6 +1571,7 @@ select:hover { border-color: var(--border-strong); }
   width: max-content;
   max-width: calc(100% - 24px);
   text-align: center;
+  line-height: 1.6;
   background: var(--bg-panel);
   border: 1px solid var(--accent-amber-border);
   color: var(--text-primary);
@@ -1578,8 +1580,45 @@ select:hover { border-color: var(--border-strong); }
   padding: 10px 18px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-float);
-  pointer-events: none;
   z-index: 5;
+}
+.dashboard-grid.is-disabled .empty-hint { display: block; pointer-events: auto; }
+.hint-arrow { margin-right: 8px; color: var(--accent-amber); }
+.empty-hint button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.empty-hint button, .empty-hint a { color: var(--accent-amber); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Game menu next to the logo ---------- */
+.games { position: relative; flex: none; }
+.games summary { display: flex; align-items: center; gap: 6px; margin-left: -6px; padding-left: 4px; list-style: none; cursor: pointer; border-radius: var(--radius-md); color: var(--text-muted); }
+.games summary::-webkit-details-marker { display: none; }
+.games summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+.games summary:hover { color: var(--text-primary); background: var(--bg-card-inner); }
+.games[open] summary { color: var(--accent-amber); }
+.games[open] summary svg { transform: rotate(180deg); }
+.games-menu { position: absolute; z-index: 60; left: -6px; top: calc(100% + 8px); width: 264px; padding: 6px; display: grid; gap: 4px; white-space: normal; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
+.game { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--radius-md); color: var(--text-primary); text-decoration: none; }
+.game .brand-badge { width: 46px; padding: 6px 0; text-align: center; font-style: normal; }
+.game .badge-mw { color: var(--text-secondary); background: var(--bg-card-inner); border-color: var(--border-strong); }
+.game b { display: block; font-size: 13px; }
+.game small { font-size: 11.5px; color: var(--text-muted); }
+.game[aria-current], a.game:hover { background: var(--bg-card-inner); }
+
+/* ---------- How to use it, the Most Wanted editor ---------- */
+.how-to { scroll-margin-top: 16px; }
+.how-to-steps { list-style: none; counter-reset: step; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.how-to-steps li { counter-increment: step; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.how-to-steps strong { font-size: 13px; color: var(--text-primary); }
+.how-to-steps strong::before { content: counter(step) ". "; color: var(--accent-amber); }
+.how-to-steps span { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+.how-to-steps code { overflow-wrap: anywhere; }
+.sister-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0; padding: 16px 20px; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
+.sister-strip h2 { margin: 0 0 4px; font-size: 16px; }
+.sister-strip p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.sister-strip .btn { flex: none; text-decoration: none; }
+@media (max-width: 900px) { .how-to-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .how-to-steps { grid-template-columns: 1fr; }
+  .sister-strip { flex-direction: column; align-items: stretch; text-align: left; }
 }
 
 /* ---------- Small touches ---------- */

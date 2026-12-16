@@ -55,7 +55,7 @@
     "url": "https://nfsu2.divon.eu/",
     "image": "https://nfsu2.divon.eu/assets/og-image.png",
     "inLanguage": "en",
-    "softwareVersion": "3.1",
+    "softwareVersion": "3.1.1",
     "operatingSystem": "Windows 10, Windows 11, Linux, macOS, Web Browser",
     "browserRequirements": "Requires JavaScript and a modern web browser (Chrome, Edge, Firefox, Safari).",
     "applicationCategory": "GameApplication",
@@ -192,7 +192,13 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-main">
-          <div class="brand-badge">NFSU2</div>
+          <details class="games" id="gamesMenu">
+            <summary aria-label="Choose a game" title="Choose a game"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" /></svg><span class="brand-badge" aria-hidden="true">NFSU2</span></summary>
+            <div class="games-menu">
+              <span class="game" aria-current="page"><i class="brand-badge" aria-hidden="true">U2</i><span><b>Underground 2</b><small>You are here</small></span></span>
+              <a class="game" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-mw" aria-hidden="true">MW</i><span><b>Most Wanted</b><small>Open the NFSMW save editor</small></span></a>
+            </div>
+          </details>
         <div class="brand-text">
           <h1>NFSU2 SAVE EDITOR • <a href="https://nfsu2.divon.eu" target="_blank" rel="noopener" class="link-amber">WEB</a>
             <span class="subtitle">Need for Speed Underground 2 · Online Save Editor</span></h1>
@@ -280,6 +286,7 @@
 
     <!-- ==================== MAIN 3-COLUMN DASHBOARD GRID ==================== -->
     <main id="dashboardMain" class="dashboard-grid is-disabled" aria-label="NFSU2 save editor workspace">
+      <div class="empty-hint" id="emptyHint"><span class="hint-arrow" aria-hidden="true">&uarr;</span>Drop a save above, or <button type="button" id="btnHintDemo">try the demo</button>. New here? <a href="#how-to">How to use it</a></div>
       
       <!-- COLUMN 1: PROFILE, BANK & LIVE SAVE OVERVIEW -->
       <section class="panel-col col-left">
@@ -598,6 +605,15 @@
         <li><strong>Safe to load</strong><span>Checksums are recalculated, every change can be undone.</span></li>
       </ul>
     </div>
+    <div class="seo-intro how-to" id="how-to">
+      <h2>How to use it</h2>
+      <ol class="how-to-steps">
+        <li><strong>Find your save</strong><span>Press Win + R, paste <code>%LOCALAPPDATA%\NFS Underground 2</code> and open your profile folder. The save has the same name as the folder.</span></li>
+        <li><strong>Drop it into the editor</strong><span>Close the game first. A .zip backup from nfsu2.xyz works too.</span></li>
+        <li><strong>Change what you want</strong><span>Cash, cars, tuning, unlocks. Undo takes back any step.</span></li>
+        <li><strong>Download and replace</strong><span>Keep a copy of the old file, then put the new one in its place under the same name.</span></li>
+      </ol>
+    </div>
     <h2 id="faq" class="faq-title">Need for Speed Underground 2 Save Editor: Quick Guide &amp; FAQ</h2>
     <div class="faq-grid">
             <article class="faq-col">
@@ -656,6 +672,14 @@
               <p>Replace the file in your profile folder with the downloaded one and keep its exact name (rename <code>NAME (1)</code> back). On nfsu2.xyz, restore the downloaded <code>.zip</code> in <strong>Saves</strong>. Dealer cars and shops still open with career progress. CRC-32 checksums are recalculated on every download.</p>
               <p class="faq-more"><a href="guides/nfsu2-save-file-location/">How to install a save &rarr;</a> &nbsp; <a href="guides/nfsu2-save-not-loading-fix/">Save not loading? &rarr;</a></p>
             </article>
+    </div>
+
+    <div class="sister-strip">
+      <div>
+        <h2>Playing Most Wanted too?</h2>
+        <p>Saves of NFS Most Wanted (2005) need their own editor: cash, bounty, Blacklist rank, cars and Junkman parts.</p>
+      </div>
+      <a class="btn btn-primary" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener">Open the NFSMW save editor</a>
     </div>
   </section>
 

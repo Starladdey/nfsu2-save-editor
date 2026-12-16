@@ -5,10 +5,11 @@ Browser-based utility for editing **Need for Speed: Underground 2** career save 
 ## Web Version
 - **Live Editor:** [nfsu2.divon.eu](https://nfsu2.divon.eu/)
 - **Guides & Documentation:** [nfsu2.divon.eu/guides/](https://nfsu2.divon.eu/guides/)
+- **NFS Most Wanted (2005) saves** have their own editor: [nfsmw.divon.eu](https://nfsmw.divon.eu/) ([repository](https://github.com/Starladdey/nfsmw-save-editor))
 
 ![NFS Underground 2 Save Editor preview](assets/web.png)
 
-## Features (v3.1)
+## Features (v3.1.1)
 - **Profile, Cash & Native `.ZIP` Support:**
   - Rename your career profile (up to 7 ASCII characters) and edit your bank balance.
   - Direct support for exported `.zip` save archives (switch between profiles inside the archive; the download is a ready-to-restore `.zip` with only the profiles you edited, so your other profiles and nfsu2.xyz settings are not overwritten).
@@ -66,8 +67,6 @@ Press `Win + R` and paste:
   - Career goal tables read from `GLOBALB.BUN` (main events, photo goals, shops, dealer cars), used for the completion percentage, per-stage progress and Reveal Shops.
 - [th0mk/nfsu2-web](https://github.com/th0mk/nfsu2-web) (MIT), the browser port behind nfsu2.xyz
   - `GARAGE.DAT` (slots 6-10), `GARAGE2.DAT` (slots 11-20) and `MODPARTS.DAT` layouts, the profile fingerprint, and how its added cars (Honda S2000, Acura Integra Type R, Subaru Impreza 2.5 RS) are saved.
-- [GabriLex/nfsu2profilemaster](https://github.com/GabriLex/nfsu2profilemaster)
-  - The car donor table / built-in presets (story, sponsor, rival and stock cars), via hackch's copy of it.
 
 - Special thanks to players on r/NFSU2 and GitHub for testing, bug reports and feedback.
 
