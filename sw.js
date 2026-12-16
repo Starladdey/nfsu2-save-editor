@@ -1,7 +1,7 @@
 // NFSU2 Save Editor — service worker
 // Bump CACHE_NAME when you want to force-clear old caches on all clients.
 // Same number in ?v= of every page (tests/f52).
-const VERSION = '3.1.9';
+const VERSION = '3.1.10';
 const CACHE_NAME = `nfsu2-save-editor-v${VERSION}`;
 
 const PRECACHE = [
