@@ -5,6 +5,7 @@ Browser-based utility for editing **Need for Speed: Underground 2** career save 
 ## Web Version
 - **Live Editor:** [nfsu2.divon.eu](https://nfsu2.divon.eu/)
 - **Guides & Documentation:** [nfsu2.divon.eu/guides/](https://nfsu2.divon.eu/guides/)
+- **NFS Carbon saves** have their own editor: [nfsc.divon.eu](https://nfsc.divon.eu/) ([repository](https://github.com/Starladdey/nfsc-save-editor))
 - **NFS Most Wanted (2005) saves** have their own editor: [nfsmw.divon.eu](https://nfsmw.divon.eu/) ([repository](https://github.com/Starladdey/nfsmw-save-editor))
 
 ![NFS Underground 2 Save Editor preview](assets/web.png)

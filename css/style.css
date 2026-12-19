@@ -1565,54 +1565,57 @@ select:hover { border-color: var(--border-strong); }
 .empty-hint {
   display: none;
   position: absolute;
-  top: min(38%, 220px);
+  z-index: 5;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 24px);
+  transform: translate(-50%, -50%);
+  width: min(500px, calc(100% - 24px));
+  padding: 28px 32px 22px;
   text-align: center;
-  line-height: 1.6;
   background: var(--bg-panel);
   border: 1px solid var(--accent-amber-border);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-float);
-  z-index: 5;
 }
-.dashboard-grid.is-disabled .empty-hint { display: block; pointer-events: auto; }
-.hint-arrow { margin-right: 8px; color: var(--accent-amber); }
-.empty-hint button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.empty-hint button, .empty-hint a { color: var(--accent-amber); text-decoration: underline; text-underline-offset: 3px; }
-.empty-hint .hint-sister {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
+.dashboard-grid.is-disabled .empty-hint { display: block; }
+.empty-hint h2 { font-size: 23px; line-height: 1.2; font-weight: 800; }
+.empty-hint p { margin: 10px auto 20px; max-width: 46ch; font-size: 14.5px; line-height: 1.5; color: var(--text-secondary); }
+.empty-hint p b { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.hint-btns, .hint-sisters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hint-btns .btn { min-height: 46px; font-size: 14.5px; font-weight: 700; }
+.hint-help { display: inline-block; margin-top: 14px; font-size: 13.5px; color: var(--accent-amber); text-underline-offset: 3px; }
+.hint-sisters { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-strong); }
+.hint-sisters > span { grid-column: 1 / -1; font-size: 13px; color: var(--text-secondary); }
+.hint-sister, .sister-tile {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: max-content;
-  max-width: 100%;
-  padding: 6px 14px 6px 6px;
   text-align: left;
-  line-height: 1.4;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
-  background: var(--bg-panel);
+  background: var(--bg-card-inner);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-float);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.hint-sister i { flex: none; padding: 4px 8px; font-style: normal; font-weight: 800; font-size: 12px; color: #fff; background: #2b5fb8; border-radius: var(--radius-sm, 4px); }
-.hint-sister b { font-weight: 700; color: var(--text-primary); }
-.empty-hint .hint-sister:hover { color: var(--text-primary); border-color: var(--accent-amber); }
-.hint-sister:hover b { color: var(--accent-amber); }
+.hint-sister { gap: 10px; min-height: 42px; padding: 6px 10px 6px 7px; font-size: 13.5px; }
+.hint-sister b { font-weight: 600; }
+.hint-sister:hover, .sister-tile:hover { background: var(--bg-hover); border-color: var(--accent-amber); }
+.hint-sister .brand-badge { width: 40px; height: 28px; font-size: 12.5px; }
+/* the card is centered in view on stacked layouts, not in the middle of a very long column */
+@media (max-width: 1240px) { .empty-hint { top: 48px; transform: translateX(-50%); } }
+@media (max-width: 720px) {
+  .empty-hint { top: 10px; padding: 24px 16px 16px; }
+  .empty-hint h2 { font-size: 20px; }
+  .hint-sister { gap: 7px; padding: 5px; font-size: 12.5px; white-space: nowrap; }
+  .hint-sister .brand-badge { width: 32px; font-size: 11px; }
+}
+
+/* ---------- Game badges (menu, start card, other editors) ---------- */
+.brand-badge.badge-u2, .brand-badge.badge-mw, .brand-badge.badge-nfsc { flex: none; display: grid; place-items: center; padding: 0; border: 0; font-style: italic; letter-spacing: 0; overflow: hidden; }
+.badge-u2 { color: #14120a; background: linear-gradient(115deg, #f0bd35 0 62%, #c98a12 62%); }
+.badge-mw { color: #fff; background: linear-gradient(115deg, #2f66d8 0 62%, #c8262c 62%); }
+.badge-nfsc { background: #04041f; }
+.badge-nfsc img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Game menu next to the logo ---------- */
 .games { position: relative; flex: none; }
@@ -1624,13 +1627,12 @@ select:hover { border-color: var(--border-strong); }
 .games[open] summary svg { transform: rotate(180deg); }
 .games-menu { position: absolute; z-index: 60; left: -6px; top: calc(100% + 8px); width: 264px; padding: 6px; display: grid; gap: 4px; white-space: normal; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
 .game { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--radius-md); color: var(--text-primary); text-decoration: none; }
-.game .brand-badge { width: 46px; padding: 6px 0; text-align: center; font-style: normal; }
-.game .badge-mw { color: var(--text-secondary); background: var(--bg-card-inner); border-color: var(--border-strong); }
+.game .brand-badge { width: 46px; height: 32px; font-size: 14.5px; }
 .game b { display: block; font-size: 13px; }
 .game small { font-size: 11.5px; color: var(--text-muted); }
 .game[aria-current], a.game:hover { background: var(--bg-card-inner); }
 
-/* ---------- How to use it, the Most Wanted editor ---------- */
+/* ---------- How to use it, the other editors ---------- */
 .how-to { scroll-margin-top: 16px; }
 .how-to-steps { list-style: none; counter-reset: step; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .how-to-steps li { counter-increment: step; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -1638,14 +1640,16 @@ select:hover { border-color: var(--border-strong); }
 .how-to-steps strong::before { content: counter(step) ". "; color: var(--accent-amber); }
 .how-to-steps span { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
 .how-to-steps code { overflow-wrap: anywhere; }
-.sister-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0; padding: 16px 20px; background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
-.sister-strip h2 { margin: 0 0 4px; font-size: 16px; }
-.sister-strip p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
-.sister-strip .btn { flex: none; text-decoration: none; }
+.sisters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.sisters h2 { grid-column: 1 / -1; margin: 0 0 2px; font-size: 16px; }
+.sister-tile { gap: 14px; padding: 12px 14px; background: var(--bg-panel); }
+.sister-tile .brand-badge { width: 46px; height: 36px; font-size: 15px; }
+.sister-tile b { display: block; font-size: 14px; }
+.sister-tile small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--text-secondary); }
 @media (max-width: 900px) { .how-to-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .how-to-steps { grid-template-columns: 1fr; }
-  .sister-strip { flex-direction: column; align-items: stretch; text-align: left; }
+  .sisters { grid-template-columns: 1fr; }
 }
 
 /* ---------- Small touches ---------- */

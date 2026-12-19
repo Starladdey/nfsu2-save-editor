@@ -178,7 +178,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=3.1.10" />
+  <link rel="stylesheet" href="css/style.css?v=3.1.11" />
   <script defer src="https://e.divon.eu/s.js"></script>
 </head>
 <body>
@@ -195,8 +195,9 @@
           <details class="games" id="gamesMenu">
             <summary aria-label="Choose a game" title="Choose a game"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" /></svg><span class="brand-badge" aria-hidden="true">NFSU2</span></summary>
             <div class="games-menu">
-              <span class="game" aria-current="page"><i class="brand-badge" aria-hidden="true">U2</i><span><b>Underground 2</b><small>You are here</small></span></span>
+              <span class="game" aria-current="page"><i class="brand-badge badge-u2" aria-hidden="true">U2</i><span><b>Underground 2</b><small>You are here</small></span></span>
               <a class="game" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-mw" aria-hidden="true">MW</i><span><b>Most Wanted</b><small>Open the NFSMW save editor</small></span></a>
+              <a class="game" href="https://nfsc.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-nfsc" aria-hidden="true"><img src="assets/carbon.webp" width="46" height="46" alt="" /></i><span><b>Carbon</b><small>Open the NFSC save editor</small></span></a>
             </div>
           </details>
         <div class="brand-text">
@@ -286,9 +287,16 @@
 
     <!-- ==================== MAIN 3-COLUMN DASHBOARD GRID ==================== -->
     <main id="dashboardMain" class="dashboard-grid is-disabled" aria-label="NFSU2 save editor workspace">
-      <div class="empty-hint" id="emptyHint"><span class="hint-arrow" aria-hidden="true">&uarr;</span>Drop a save above, or <button type="button" id="btnHintDemo">try the demo</button>. New here? <a href="#how-to">How to use it</a>
-        <a class="hint-sister" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener"><i aria-hidden="true">MW</i><span>Playing NFS Most Wanted? <b>Try our MW save editor</b></span></a>
-      </div>
+      <section class="empty-hint" id="emptyHint" aria-labelledby="startTitle">
+        <h2 id="startTitle">Open your Underground 2 save</h2>
+        <p>Drop the file anywhere on this page. It is in <b>%LOCALAPPDATA%\NFS Underground 2</b>, inside your profile folder. A .zip from nfsu2.xyz works too.</p>
+        <div class="hint-btns"><button type="button" class="btn btn-primary" id="btnHintPick">Choose a file</button><button type="button" class="btn btn-amber-outline" id="btnHintDemo">Try the demo</button></div>
+        <a class="hint-help" href="#how-to">New here? How to use it</a>
+        <div class="hint-sisters"><span>Other editors</span>
+          <a class="hint-sister" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-mw" aria-hidden="true">MW</i><b>Most Wanted</b></a>
+          <a class="hint-sister" href="https://nfsc.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-nfsc" aria-hidden="true"><img src="assets/carbon.webp" width="46" height="46" alt="" /></i><b>Carbon</b></a>
+        </div>
+      </section>
       
       <!-- COLUMN 1: PROFILE, BANK & LIVE SAVE OVERVIEW -->
       <section class="panel-col col-left">
@@ -676,16 +684,14 @@
             </article>
     </div>
 
-    <div class="sister-strip">
-      <div>
-        <h2>Playing Most Wanted too?</h2>
-        <p>Saves of NFS Most Wanted (2005) need their own editor: cash, bounty, Blacklist rank, cars and Junkman parts.</p>
-      </div>
-      <a class="btn btn-primary" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener">Open the NFSMW save editor</a>
+    <div class="sisters">
+      <h2>Save editors for other NFS games</h2>
+      <a class="sister-tile" href="https://nfsmw.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-mw" aria-hidden="true">MW</i><span><b>NFS Most Wanted (2005)</b><small>Cash, bounty, Blacklist rank, cars and Junkman parts.</small></span></a>
+      <a class="sister-tile" href="https://nfsc.divon.eu/" target="_blank" rel="noopener"><i class="brand-badge badge-nfsc" aria-hidden="true"><img src="assets/carbon.webp" width="46" height="46" alt="" /></i><span><b>NFS Carbon</b><small>Cash, career garage, police records and the whole shop.</small></span></a>
     </div>
   </section>
 
-  <script src="js/app.bundle.min.js?v=3.1.10"></script>
+  <script src="js/app.bundle.min.js?v=3.1.11"></script>
   <script>
   if ('serviceWorker' in navigator && !window.__TAURI__) {
     window.addEventListener('load', () => {
