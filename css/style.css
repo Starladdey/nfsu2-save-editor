@@ -1577,7 +1577,7 @@ select:hover { border-color: var(--border-strong); }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-float);
 }
-.dashboard-grid.is-disabled .empty-hint { display: block; }
+.dashboard-grid.is-disabled .empty-hint { display: block; pointer-events: auto; }
 .empty-hint h2 { font-size: 23px; line-height: 1.2; font-weight: 800; }
 .empty-hint p { margin: 10px auto 20px; max-width: 46ch; font-size: 14.5px; line-height: 1.5; color: var(--text-secondary); }
 .empty-hint p b { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
